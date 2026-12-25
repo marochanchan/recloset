@@ -8,13 +8,16 @@
 - [x] 2026-12-25：Supabase を一時停止（Paused）にした（marochanchan）。年末はそのままにする。データは消えない
 - 閉じているあいだは、毎日の削除の cron（`/api/cron/media-deletions`）と Cloudflare Stream の webhook が届かないことがある。新しいアップロードはできないので、問題はない
 - Cloudflare は変更なし（アップロード URL はログインしたサーバーからしか出ない）
+- [x] 2026-12-25：Supabase の Database のバックアップと Storage のオブジェクトを、手動でダウンロードした（marochanchan）
 
-**開けるとき（開ける日は未定）**
+**再開の手順（再開の日は未定。この順番で進める）**
 
-1. Vercel の Deployment Protection の範囲を元に戻す（Settings → Deployment Protection）
-2. Supabase の管理画面で Restore を押す（数分かかる）
-3. 本番でログインして、服の写真と着画が出ることを確かめる
-4. この節を「済み」にする
+1. Supabase の管理画面で「Resume project」を実行する
+2. プロジェクトの状態が Healthy になったことを確かめる
+3. Egress の利用量を確かめる（月 5GB の枠を超えていないか。Free は超えると猶予なしで 402 になる）
+4. Vercel は「All Deployments」の保護のまま、本番で次を確かめる：ログイン、服の写真の表示、登録の機能
+5. 問題がなければ、Vercel の保護を「Standard Protection」に戻して、一般公開を再開する
+6. この節を「済み」にする
 
 ## 期限
 
